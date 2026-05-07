@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "PageSnap",
+  "version": "1.0.0",
+  "description": "Full-page screenshot capture — auto on every click or manually on demand",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "scripting",
+    "storage",
+    "system.display",
+    "offscreen",
+    "downloads",
+    "notifications"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PageSnap"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

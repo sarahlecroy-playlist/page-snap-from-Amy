@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PageSnap</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <!-- Global status bar (outside panels so it's always visible) -->
+  <div id="status-msg" class="status-msg hidden"></div>
+
+  <!-- ── Setup panel ── -->
+  <div id="panel-setup">
+    <header>
+      <span class="logo">⬛ PageSnap</span>
+    </header>
+
+    <section class="field">
+      <label>Capture mode</label>
+      <div class="toggle-group">
+        <label class="toggle-option">
+          <input type="radio" name="mode" value="manual" checked>
+          <span>Manual <small>press a button</small></span>
+        </label>
+        <label class="toggle-option">
+          <input type="radio" name="mode" value="auto">
+          <span>Auto <small>on every click</small></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="field">
+      <label>Save folder</label>
+      <button id="btn-pick-folder">Choose folder…</button>
+      <span id="label-folder" class="hint">No folder selected</span>
+    </section>
+
+    <button id="btn-start" class="primary" disabled>Start session</button>
+  </div>
+
+  <!-- ── Active session panel ── -->
+  <div id="panel-session" class="hidden">
+    <header>
+      <span class="logo">⬛ PageSnap</span>
+      <span id="label-mode-badge" class="badge"></span>
+    </header>
+
+    <div class="session-info">
+      <div class="info-row">
+        <span class="info-label">Folder</span>
+        <span id="label-session-folder" class="info-value"></span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Captured</span>
+        <span id="label-count" class="info-value count">0</span>
+      </div>
+    </div>
+
+    <p id="label-save-note" class="save-note"></p>
+
+    <!-- Shown only when folder permission needs re-granting -->
+    <button id="btn-reconnect" class="reconnect hidden">Reconnect folder…</button>
+
+    <div class="session-actions">
+      <button id="btn-capture" class="primary hidden">Capture now</button>
+      <button id="btn-stop" class="danger">Stop session</button>
+    </div>
+
+    <p class="keep-open-note">Keep this panel open during your session.</p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
